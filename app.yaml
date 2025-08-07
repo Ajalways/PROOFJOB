@@ -1,0 +1,30 @@
+name: proofjobs-app
+services:
+- name: web
+  source_dir: /
+  github:
+    repo: your-username/proofjobs
+    branch: main
+  run_command: npm run build && npm run preview
+  environment_slug: node-js
+  instance_count: 1
+  instance_size_slug: basic-xxs
+  http_port: 3000
+  env:
+  - key: VITE_BASE44_APP_ID
+    value: "6891f4d57e509572a8a7819d"
+  - key: VITE_API_URL
+    value: "https://api.base44.com"
+  - key: VITE_APP_NAME
+    value: "ProofJobs"
+  routes:
+  - path: /
+static_sites:
+- name: proofjobs-static
+  source_dir: /dist
+  github:
+    repo: your-username/proofjobs
+    branch: main
+  build_command: npm ci && npm run build
+  environment_slug: node-js
+  output_dir: /dist
